@@ -32,6 +32,14 @@ cp .env.example .env          # Windows: copy .env.example .env
 npm start                     # open http://localhost:3000
 ```
 
+### One-click launch on Windows
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\create-shortcut.ps1
+```
+
+This puts an **LLM Router** shortcut on your desktop. Double-clicking it starts Ollama and the backend if they aren't already running, then opens the chat in your browser. The backend runs in a minimized window; close that window to stop it.
+
 The app also runs with only one side configured. Anything routed to the missing side goes to the one that is available.
 
 ## How routing works

@@ -7,7 +7,7 @@ const env = process.env;
 
 export const config = {
   port: Number(env.PORT || 3000),
-  ollamaUrl: (env.OLLAMA_URL || "http://localhost:11434").replace(/\/$/, ""),
+  ollamaUrl: (env.OLLAMA_URL || "http://127.0.0.1:11434").replace(/\/$/, ""),
   localModel: env.LOCAL_MODEL || "",
   localThink: env.LOCAL_THINK === "true",
   localMaxContextChars: Number(env.LOCAL_MAX_CONTEXT_CHARS || 24000),

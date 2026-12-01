@@ -10,7 +10,7 @@ import { cloudStatus, streamCloud } from "./src/providers/cloud.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(here, "public");
-const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml" };
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon" };
 
 async function getStatus() {
   const [local, cloud] = await Promise.all([ollamaStatus(), cloudStatus()]);
