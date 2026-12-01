@@ -21,7 +21,7 @@ A ChatGPT-style chat app that decides, **message by message**, whether a **local
 Requirements: [Node.js](https://nodejs.org) 21+ and [Ollama](https://ollama.com). You also need an API key for the cloud side: Gemini (from Google AI Studio) or Claude (from the Anthropic Console).
 
 ```bash
-git clone https://github.com/<your-user>/llm-router.git
+git clone https://github.com/agneay/llm-router.git
 cd llm-router
 npm install
 
