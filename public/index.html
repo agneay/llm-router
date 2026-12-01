@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM Router</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <button class="new-chat" id="newChat">+ New chat</button>
+      <div class="chat-list" id="chatList"></div>
+      <div class="status" id="status">
+        <div class="status-row"><span class="dot" id="localDot"></span><span id="localText">Local: checking…</span></div>
+        <div class="status-row"><span class="dot" id="cloudDot"></span><span id="cloudText">Cloud: checking…</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="toggleSidebar" aria-label="Toggle sidebar">☰</button>
+        <div class="title">LLM Router</div>
+        <div class="mode" role="radiogroup" aria-label="Routing mode">
+          <button data-mode="auto" class="active" title="Let the router decide">Auto</button>
+          <button data-mode="local" title="Always use the local model">Local</button>
+          <button data-mode="cloud" title="Always use the cloud model">Cloud</button>
+        </div>
+      </header>
+
+      <section class="messages" id="messages">
+        <div class="empty" id="empty">
+          <h1>What can I help with?</h1>
+          <p>Each message is routed automatically: simple or private prompts run on your <b>local</b> model, complex ones go to the <b>cloud</b>.</p>
+          <div class="suggestions">
+            <button>Hi! How are you today?</button>
+            <button>Design a rate limiter for a multi-region API and compare the trade-offs</button>
+            <button>Rephrase this: "we gonna ship it tmrw"</button>
+            <button>My password is hunter2 — is it strong?</button>
+          </div>
+        </div>
+      </section>
+
+      <form class="composer" id="composer">
+        <div class="route-preview" id="routePreview"></div>
+        <div class="input-wrap">
+          <textarea id="input" rows="1" placeholder="Message LLM Router…" autofocus></textarea>
+          <button type="submit" id="sendBtn" aria-label="Send">↑</button>
+        </div>
+        <div class="hint">Enter to send · Shift+Enter for a new line</div>
+      </form>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

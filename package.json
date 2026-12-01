@@ -1,0 +1,18 @@
+{
+  "name": "llm-router",
+  "version": "1.0.0",
+  "description": "Chat UI that routes each message to a local (Ollama) or cloud (Claude) LLM",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=21"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "@google/genai": "^3.6.1"
+  }
+}
